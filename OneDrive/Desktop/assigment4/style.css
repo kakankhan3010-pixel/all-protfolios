@@ -1,0 +1,170 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+header .nav_section {
+    background-image: url(img3/background.png);
+    background-position: center center;
+    background-repeat: no-repeat;
+    /* background-attachment: fixed; */
+    background-size: cover;
+}
+
+.nav_igation{
+    display: flex;
+    justify-content: space-between;
+    padding: 40px 160px;
+    color: white;
+}
+
+nav ul{
+    display: flex;
+    gap: 40px;
+
+}
+
+nav ul li{
+    list-style-type: none;
+}
+
+nav ul li a{
+    text-decoration: none;
+    color: white;
+}
+
+.main_section{
+    padding-top:70px ;
+    padding-left: 160px;
+    color: white;
+}
+
+.main_section h1{
+    font-size: 60px;
+    padding-right: 68%;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.main_section p{
+    padding-right: 67%;
+    margin-bottom: 20px;
+}
+
+.main_section button{
+    padding: 13px 28px;
+    border-radius: 30px;
+    margin-bottom: 90px;
+}
+
+.iconswapper{
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    gap: 70px;
+    padding: 30px;
+    background-color: #E0D1B6;
+}
+
+.iconswapper img{
+    width: 40px;
+}
+
+.iconswapper p{
+    margin-top: 10px;
+}
+
+
+/* section 2 */
+
+.espical h2{
+    text-transform: uppercase;
+    text-align: center;
+    margin: 40px;
+    color: rgb(68, 21, 21);
+}
+
+.espical_coffe{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.espical_wapper {
+    width: 200px;
+    margin: 10px;
+    background-color: rgb(241, 239, 239);
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.espical_wapper img{
+    width: 180px;
+}
+
+.espical_wapper h3 {
+    color: rgb(68, 21, 21);
+}
+
+.espical_wapper p{
+    font-size: 12px;
+    line-height: 19px;
+    color: rgb(68, 21, 21);
+
+}
+
+.wap_btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wap_btn h4{
+    color: rgb(68, 21, 21);
+    margin-top: 20px;
+}
+
+.wap_btn button{
+    padding: 6px 10px;
+    border-radius: 10px;
+    margin-top: 20px;
+    color: white;
+    border: none;
+    background-color:  rgb(68, 21, 21);;
+}
+
+
+.beans{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-image: url(img3/Rectangle\ 9\ \(1\).png);
+    margin-bottom: 80px;
+
+}
+
+.beans img{
+    width: 300px;
+}
+
+.beans_details h2{
+    color: rgb(68, 21, 21);
+    font-size: 35px;
+    margin-right: 35%;
+}
+
+.beans_details button{
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    color: white;
+    border: none;
+    background-color:  rgb(68, 21, 21);
+}
+
+
+
