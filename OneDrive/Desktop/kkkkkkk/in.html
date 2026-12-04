@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ANCY - Luxury Hotel & Resort</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Montserrat", sans-serif;
+            background: #f8f7f2;
+            color: #333;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        :root {
+            --gold: #c5ae70;
+            --dark: #252525;
+            --cream: #f8f7f2;
+            --white: #fff;
+            --gray: #777;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            width: 100%;
+            height: 78px;
+            background: #fff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,.05);
+        }
+
+        .nav {
+            max-width: 1100px;
+            height: 100%;
+            margin: auto;
+            padding: 0 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 27px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            position: relative;
+        }
+
+        .logo-icon span {
+            position: absolute;
+            width: 17px;
+            height: 8px;
+            border: 2px solid var(--gold);
+            transform: rotate(-35deg);
+            border-radius: 8px;
+        }
+
+        .logo-icon span:nth-child(1) {
+            top: 4px;
+            left: 5px;
+        }
+
+        .logo-icon span:nth-child(2) {
+            top: 11px;
+            left: 2px;
+        }
+
+        .logo-icon span:nth-child(3) {
+            top: 18px;
+            left: 7px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 31px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 11px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .register-btn {
+            padding: 9px 19px;
+            border: 1px solid #ddd8c5;
+            color: #b6a46c;
+            font-size: 10px;
+            background: white;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .register-btn:hover {
+            background: var(--gold);
+            color: white;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 650px;
+            margin-top: 78px;
+            position: relative;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,.28),
+                    rgba(0,0,0,.38)
+                ),
+                url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            color: white;
+            margin-top: -20px;
+        }
+
+        .hero-small {
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(45px, 6vw, 72px);
+            font-weight: 500;
+            line-height: .95;
+            letter-spacing: 2px;
+            max-width: 700px;
+        }
+
+        .hero-btn {
+            margin-top: 28px;
+            padding: 12px 24px;
+            border: 1px solid rgba(255,255,255,.7);
+            background: transparent;
+            color: white;
+            font-size: 10px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .hero-btn:hover {
+            background: white;
+            color: #333;
+        }
+
+        /* ================= BOOKING ================= */
+
+        .booking {
+            width: min(700px, 90%);
+            min-height: 75px;
+            background: white;
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 8px 30px rgba(0,0,0,.15);
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .booking-item {
+            padding: 13px 17px;
+            border-right: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .booking-item span {
+            font-size: 8px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+
+        .booking-item strong {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 27px;
+            font-weight: 500;
+        }
+
+        .booking-item small {
+            font-size: 8px;
+            color: #999;
+        }
+
+        .availability {
+            border: none;
+            background: var(--dark);
+            color: white;
+            cursor: pointer;
+            font-size: 9px;
+            transition: .3s;
+        }
+
+        .availability:hover {
+            background: var(--gold);
+        }
+
+        /* ================= GENERAL ================= */
+
+        section {
+            padding: 100px 20px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .section-label {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 13px;
+        }
+
+        .section-title {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 42px;
+            font-weight: 500;
+            line-height: 1;
+            color: #333;
+        }
+
+        .description {
+            font-size: 10px;
+            line-height: 1.9;
+            color: #888;
+            max-width: 340px;
+        }
+
+        .gold-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 20px;
+            background: var(--gold);
+            color: white;
+            font-size: 9px;
+            transition: .3s;
+        }
+
+        .gold-btn:hover {
+            background: #9e8b53;
+        }
+
+        /* ================= RESORT ================= */
+
+        .resort {
+            padding-top: 145px;
+            background: #faf9f4;
+        }
+
+        .resort-grid {
+            display: grid;
+            grid-template-columns: .85fr 1.4fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .resort-text {
+            padding-left: 5px;
+        }
+
+        .resort-text .section-title {
+            margin-bottom: 20px;
+        }
+
+        .resort-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .resort-images img {
+            height: 175px;
+        }
+
+        .resort-images img:last-child {
+            height: 330px;
+            grid-column: 2;
+            grid-row: 1 / 3;
+        }
+
+        /* ================= DISCOVER ================= */
+
+        .discover {
+            background: white;
+        }
+
+        .discover-grid {
+            display: grid;
+            grid-template-columns: 1.3fr .8fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .discover-image {
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .discover-image img {
+            height: 100%;
+        }
+
+        .play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 1px solid white;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+        }
+
+        .discover-content {
+            padding-right: 30px;
+        }
+
+        /* ================= ROOMS ================= */
+
+        .rooms {
+            background: #f8f7f2;
+        }
+
+        .rooms-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 35px;
+        }
+
+        .rooms-link {
+            font-size: 9px;
+            color: var(--gold);
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .room-card {
+            background: white;
+            overflow: hidden;
+            transition: .4s;
+        }
+
+        .room-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,.1);
+        }
+
+        .room-image {
+            height: 205px;
+            overflow: hidden;
+        }
+
+        .room-image img {
+            height: 100%;
+            transition: .5s;
+        }
+
+        .room-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .room-info {
+            padding: 18px;
+        }
+
+        .room-info span {
+            color: var(--gold);
+            font-size: 8px;
+        }
+
+        .room-info h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 22px;
+            font-weight: 500;
+            margin: 5px 0;
+        }
+
+        .room-info p {
+            color: #999;
+            font-size: 9px;
+        }
+
+        /* ================= FOOD ================= */
+
+        .food {
+            background: white;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: .8fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .food-image {
+            height: 340px;
+        }
+
+        .food-image img {
+            height: 100%;
+        }
+
+        /* ================= SPA ================= */
+
+        .spa {
+            background: #f8f7f2;
+        }
+
+        .spa-grid {
+            display: grid;
+            grid-template-columns: 1fr .8fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .spa-image {
+            height: 300px;
+        }
+
+        .spa-image img {
+            height: 100%;
+        }
+
+        /* ================= MAGIC ================= */
+
+        .magic {
+            height: 390px;
+            padding: 0;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,.35),
+                    rgba(0,0,0,.35)
+                ),
+                url("https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1600&q=85");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .magic-content {
+            max-width: 550px;
+        }
+
+        .magic-content span {
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .magic-content h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 45px;
+            font-weight: 500;
+            margin: 12px 0;
+        }
+
+        /* ================= ARTICLES ================= */
+
+        .articles {
+            background: white;
+        }
+
+        .articles-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .article-card {
+            background: #faf9f4;
+        }
+
+        .article-image {
+            height: 190px;
+            overflow: hidden;
+        }
+
+        .article-image img {
+            height: 100%;
+            transition: .5s;
+        }
+
+        .article-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .article-info {
+            padding: 18px;
+        }
+
+        .article-info span {
+            font-size: 8px;
+            color: var(--gold);
+        }
+
+        .article-info h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 23px;
+            font-weight: 500;
+            margin: 8px 0;
+        }
+
+        .article-info p {
+            font-size: 9px;
+            color: #999;
+            line-height: 1.7;
+        }
+
+        .read-more {
+            display: inline-block;
+            margin-top: 13px;
+            font-size: 8px;
+            color: var(--gold);
+        }
+
+        /* ================= NEWSLETTER ================= */
+
+        .newsletter {
+            padding: 65px 20px;
+            background: #f7f6f0;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 34px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .newsletter p {
+            font-size: 9px;
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .newsletter-form {
+            max-width: 480px;
+            margin: auto;
+            display: flex;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            border: 1px solid #ddd;
+            padding: 13px 15px;
+            outline: none;
+            background: white;
+            font-size: 9px;
+        }
+
+        .newsletter-form button {
+            border: none;
+            background: var(--gold);
+            color: white;
+            padding: 0 22px;
+            font-size: 9px;
+            cursor: pointer;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #272727;
+            color: #ccc;
+            padding: 60px 20px 25px;
+        }
+
+        .footer-grid {
+            max-width: 1050px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr 1fr;
+            gap: 50px;
+        }
+
+        .footer-logo {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 10px;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            display: block;
+            font-size: 9px;
+            line-height: 2;
+            color: #999;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold);
+        }
+
+        .socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .socials a {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: .3s;
+        }
+
+        .socials a:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .copyright {
+            max-width: 1050px;
+            margin: 45px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 8px;
+            color: #777;
+            text-align: center;
+        }
+
+        /* ================= MODAL ================= */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.65);
+            z-index: 2000;
+
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-box {
+            width: min(450px, 100%);
+            background: white;
+            padding: 35px;
+            position: relative;
+        }
+
+        .modal-box h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .modal-box input,
+        .modal-box select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            margin-bottom: 12px;
+            outline: none;
+            font-size: 10px;
+        }
+
+        .modal-box button {
+            width: 100%;
+            padding: 13px;
+            background: var(--gold);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 850px) {
+
+            .nav-links {
+                position: absolute;
+                top: 78px;
+                left: 0;
+                width: 100%;
+                background: white;
+
+                flex-direction: column;
+                padding: 25px;
+
+                display: none;
+                box-shadow: 0 10px 20px rgba(0,0,0,.08);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .register-btn {
+                display: none;
+            }
+
+            .resort-grid,
+            .discover-grid,
+            .food-grid,
+            .spa-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .rooms-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            header {
+                height: 68px;
+            }
+
+            .nav-links {
+                top: 68px;
+            }
+
+            .hero {
+                margin-top: 68px;
+                min-height: 600px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .booking {
+                grid-template-columns: repeat(2, 1fr);
+                bottom: -75px;
+            }
+
+            .booking-item {
+                min-height: 70px;
+            }
+
+            section {
+                padding: 80px 18px;
+            }
+
+            .resort {
+                padding-top: 145px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .resort-images {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .resort-images img {
+                height: 130px;
+            }
+
+            .resort-images img:last-child {
+                height: 268px;
+            }
+
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rooms-header {
+                align-items: start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .newsletter-form button {
+                height: 42px;
+            }
+
+            .discover-image,
+            .food-image,
+            .spa-image {
+                height: 270px;
+            }
+
+            .magic-content h2 {
+                font-size: 37px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+        <nav class="nav">
+
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                ANCY
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#rooms">Rooms</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="register-btn" onclick="openModal()">
+                Register
+            </button>
+
+            <i class="ri-menu-line menu-btn" id="menuBtn"></i>
+
+        </nav>
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-small">
+                LUXURY HOTEL & RESORT
+            </div>
+
+            <h1>
+                ENJOY A LUXURY
+                <br>
+                EXPERIENCE
+            </h1>
+
+            <button class="hero-btn" onclick="openModal()">
+                ROOMS & SUITES
+            </button>
+
+        </div>
+
+
+        <!-- BOOKING -->
+
+        <div class="booking">
+
+            <div class="booking-item">
+                <span>CHECK-IN</span>
+                <strong id="checkinDay">30</strong>
+                <small>JUN</small>
+            </div>
+
+            <div class="booking-item">
+                <span>CHECK-OUT</span>
+                <strong id="checkoutDay">01</strong>
+                <small>JUL</small>
+            </div>
+
+            <div class="booking-item">
+                <span>GUEST</span>
+                <strong>2</strong>
+                <small>ADULTS</small>
+            </div>
+
+            <button class="availability" onclick="openModal()">
+                CHECK
+                <br>
+                AVAILABILITY
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT / RESORT ================= -->
+
+    <section class="resort" id="about">
+
+        <div class="container">
+
+            <div class="resort-grid">
+
+                <div class="resort-text">
+
+                    <div class="section-label">
+                        HOTEL REVIEW
+                    </div>
+
+                    <h2 class="section-title">
+                        Relax In Our
+                        <br>
+                        Resort
+                    </h2>
+
+                    <p class="description">
+                        Lorem ipsum dolor sit amet, consectetur
+                        adipisicing elit. Doloremque, quidem.
+                        Experience luxury, comfort and unforgettable
+                        moments surrounded by beautiful interiors.
+                    </p>
+
+                    <a href="#rooms" class="gold-btn">
+                        ABOUT US
+                    </a>
+
+                </div>
+
+
+                <div class="resort-images">
+
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80">
+
+                    <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80">
+
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DISCOVER ================= -->
+
+    <section class="discover" id="features">
+
+        <div class="container">
+
+            <div class="discover-grid">
+
+                <div class="discover-image">
+
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85">
+
+                    <div class="play">
+                        <i class="ri-play-fill"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="discover-content">
+
+                    <div class="section-label">
+                        TAKE A TOUR
+                    </div>
+
+                    <h2 class="section-title">
+                        Discover Our
+                        <br>
+                        Underground
+                    </h2>
+
+                    <p class="description">
+                        Discover a peaceful place designed for
+                        relaxation and comfort. Every corner of our
+                        hotel has been carefully created to provide
+                        an unforgettable experience.
+                    </p>
+
+                    <a href="#" class="gold-btn">
+                        START TOUR
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ROOMS ================= -->
+
+    <section class="rooms" id="rooms">
+
+        <div class="container">
+
+            <div class="rooms-header">
+
+                <div>
+                    <div class="section-label">
+                        SUGGESTED ROOMS
+                    </div>
+
+                    <h2 class="section-title">
+                        Stay With Us
+                    </h2>
+                </div>
+
+                <a href="#" class="rooms-link">
+                    VIEW ALL ROOMS →
+                </a>
+
+            </div>
+
+
+            <div class="rooms-grid">
+
+                <div class="room-card">
+
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80">
+                    </div>
+
+                    <div class="room-info">
+                        <span>DELUXE ROOM</span>
+                        <h3>Luxury Suite</h3>
+                        <p>King bed · City view</p>
+                    </div>
+
+                </div>
+
+
+                <div class="room-card">
+
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80">
+                    </div>
+
+                    <div class="room-info">
+                        <span>PREMIUM ROOM</span>
+                        <h3>Modern Suite</h3>
+                        <p>King bed · Ocean view</p>
+                    </div>
+
+                </div>
+
+
+                <div class="room-card">
+
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80">
+                    </div>
+
+                    <div class="room-info">
+                        <span>EXECUTIVE ROOM</span>
+                        <h3>Classic Room</h3>
+                        <p>Queen bed · Garden view</p>
+                    </div>
+
+                </div>
+
+
+                <div class="room-card">
+
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80">
+                    </div>
+
+                    <div class="room-info">
+                        <span>ROYAL SUITE</span>
+                        <h3>Royal Room</h3>
+                        <p>King bed · Premium view</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOD ================= -->
+
+    <section class="food">
+
+        <div class="container">
+
+            <div class="food-grid">
+
+                <div class="food-image">
+
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=85">
+
+                </div>
+
+
+                <div>
+
+                    <div class="section-label">
+                        DELICIOUS MEAL FROM
+                        <br>
+                        OUR CHEFS
+                    </div>
+
+                    <h2 class="section-title">
+                        Taste Our
+                        <br>
+                        Restaurant
+                    </h2>
+
+                    <p class="description">
+                        Enjoy delicious dishes prepared by our
+                        professional chefs. Fresh ingredients,
+                        beautiful presentation and unforgettable
+                        flavors await you.
+                    </p>
+
+                    <a href="#" class="gold-btn">
+                        VIEW MENU
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SPA ================= -->
+
+    <section class="spa">
+
+        <div class="container">
+
+            <div class="spa-grid">
+
+                <div>
+
+                    <div class="section-label">
+                        RELAXING MOMENTS
+                    </div>
+
+                    <h2 class="section-title">
+                        Relax At
+                        <br>
+                        Our Spa Center
+                    </h2>
+
+                    <p class="description">
+                        Escape from everyday life and enjoy
+                        relaxing treatments designed to refresh
+                        your body and mind.
+                    </p>
+
+                    <a href="#" class="gold-btn">
+                        DISCOVER SPA
+                    </a>
+
+                </div>
+
+
+                <div class="spa-image">
+
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=85">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MAGIC ================= -->
+
+    <section class="magic">
+
+        <div class="magic-content">
+
+            <span>
+                DISCOVER A PLACE
+            </span>
+
+            <h2>
+                Where Magic Starts
+            </h2>
+
+            <p>
+                A beautiful destination where luxury,
+                comfort and unforgettable moments come together.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ARTICLES ================= -->
+
+    <section class="articles">
+
+        <div class="container">
+
+            <div class="articles-header">
+
+                <div class="section-label">
+                    ARTICLES & NEWS
+                </div>
+
+                <h2 class="section-title">
+                    Latest From Us
+                </h2>
+
+            </div>
+
+
+            <div class="articles-grid">
+
+                <article class="article-card">
+
+                    <div class="article-image">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80">
+                    </div>
+
+                    <div class="article-info">
+
+                        <span>HOTEL</span>
+
+                        <h3>
+                            Discover Luxury
+                            Hospitality
+                        </h3>
+
+                        <p>
+                            Learn more about our hotel,
+                            rooms and premium services.
+                        </p>
+
+                        <a href="#" class="read-more">
+                            READ MORE →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="article-card">
+
+                    <div class="article-image">
+                        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80">
+                    </div>
+
+                    <div class="article-info">
+
+                        <span>TRAVEL</span>
+
+                        <h3>
+                            Perfect Holiday
+                            Experience
+                        </h3>
+
+                        <p>
+                            Create beautiful memories
+                            during your next holiday.
+                        </p>
+
+                        <a href="#" class="read-more">
+                            READ MORE →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="article-card">
+
+                    <div class="article-image">
+                        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80">
+                    </div>
+
+                    <div class="article-info">
+
+                        <span>EXPERIENCE</span>
+
+                        <h3>
+                            A New Way To
+                            Relax
+                        </h3>
+
+                        <p>
+                            Experience peace, luxury
+                            and exceptional service.
+                        </p>
+
+                        <a href="#" class="read-more">
+                            READ MORE →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= NEWSLETTER ================= -->
+
+    <section class="newsletter">
+
+        <h2>
+            Sign Up For Exclusive
+            <br>
+            Offers From Us
+        </h2>
+
+        <p>
+            Receive special offers, news and updates directly
+            in your inbox.
+        </p>
+
+        <form class="newsletter-form" id="newsletterForm">
+
+            <input
+                type="email"
+                placeholder="Enter your email address"
+                required
+            >
+
+            <button type="submit">
+                SUBSCRIBE
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer id="contact">
+
+        <div class="footer-grid">
+
+            <div class="footer-col">
+
+                <div class="logo footer-logo">
+                    <div class="logo-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    ANCY
+                </div>
+
+                <p>
+                    Luxury hotel & resort offering
+                    unforgettable experiences,
+                    premium rooms and exceptional service.
+                </p>
+
+                <div class="socials">
+
+                    <a href="#">
+                        <i class="ri-facebook-fill"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="ri-instagram-line"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="ri-twitter-x-line"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h4>HOTEL</h4>
+
+                <a href="#about">About Us</a>
+                <a href="#rooms">Rooms</a>
+                <a href="#">Restaurant</a>
+                <a href="#">Spa</a>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h4>HELP</h4>
+
+                <a href="#">Contact</a>
+                <a href="#">FAQ</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms</a>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h4>CONTACT</h4>
+
+                <p>
+                    123 Luxury Street
+                </p>
+
+                <p>
+                    Dubai, UAE
+                </p>
+
+                <p>
+                    +971 123 456 789
+                </p>
+
+                <p>
+                    hello@ancyhotel.com
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+            © 2026 ANCY Luxury Hotel & Resort. All Rights Reserved.
+        </div>
+
+    </footer>
+
+
+    <!-- ================= BOOKING MODAL ================= -->
+
+    <div class="modal" id="bookingModal">
+
+        <div class="modal-box">
+
+            <span class="close-modal" onclick="closeModal()">
+                ×
+            </span>
+
+            <h2>
+                Book Your Stay
+            </h2>
+
+            <input
+                type="text"
+                placeholder="Your Name"
+            >
+
+            <input
+                type="email"
+                placeholder="Email Address"
+            >
+
+            <input
+                type="date"
+            >
+
+            <input
+                type="date"
+            >
+
+            <select>
+                <option>1 Guest</option>
+                <option>2 Guests</option>
+                <option>3 Guests</option>
+                <option>4 Guests</option>
+                <option>5+ Guests</option>
+            </select>
+
+            <button onclick="bookNow()">
+                CHECK AVAILABILITY
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        /* Mobile Menu */
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+
+            navLinks.classList.toggle("active");
+
+            if (navLinks.classList.contains("active")) {
+                menuBtn.className = "ri-close-line menu-btn";
+            } else {
+                menuBtn.className = "ri-menu-line menu-btn";
+            }
+
+        });
+
+
+        /* Close mobile menu */
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("active");
+
+                menuBtn.className = "ri-menu-line menu-btn";
+
+            });
+
+        });
+
+
+        /* Booking Modal */
+
+        const modal = document.getElementById("bookingModal");
+
+        function openModal() {
+            modal.classList.add("active");
+        }
+
+        function closeModal() {
+            modal.classList.remove("active");
+        }
+
+
+        /* Close modal outside */
+
+        modal.addEventListener("click", function(e) {
+
+            if (e.target === modal) {
+                closeModal();
+            }
+
+        });
+
+
+        /* Booking */
+
+        function bookNow() {
+
+            alert(
+                "Thank you! Your booking request has been received."
+            );
+
+            closeModal();
+
+        }
+
+
+        /* Newsletter */
+
+        const newsletterForm =
+            document.getElementById("newsletterForm");
+
+        newsletterForm.addEventListener("submit", function(e) {
+
+            e.preventDefault();
+
+            alert(
+                "Thank you for subscribing to ANCY Hotel!"
+            );
+
+            newsletterForm.reset();
+
+        });
+
+
+        /* Current date */
+
+        const today = new Date();
+
+        const tomorrow = new Date();
+
+        tomorrow.setDate(today.getDate() + 1);
+
+        document.getElementById("checkinDay").textContent =
+            String(today.getDate()).padStart(2, "0");
+
+        document.getElementById("checkoutDay").textContent =
+            String(tomorrow.getDate()).padStart(2, "0");
+
+
+        /* Reveal animation */
+
+        const sections =
+            document.querySelectorAll("section");
+
+        const observer =
+            new IntersectionObserver(
+                (entries) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.style.opacity = "1";
+                            entry.target.style.transform =
+                                "translateY(0)";
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.08
+                }
+            );
+
+
+        sections.forEach(section => {
+
+            section.style.opacity = "0";
+            section.style.transform = "translateY(25px)";
+            section.style.transition =
+                "opacity .8s ease, transform .8s ease";
+
+            observer.observe(section);
+
+        });
+
+    </script>
+
+</body>
+</html>
