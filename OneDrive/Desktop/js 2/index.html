@@ -1,0 +1,116 @@
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management</title>
+</head>
+<body>
+
+    <!-- <h2>Library Management System</h2>
+
+    <input type="text" id="bookName" placeholder="Book Name">
+    <input type="text" id="author" placeholder="Author Name">
+    <input type="text" id="category" placeholder="Category">
+
+    <button onclick="addBook()">Add Book</button>
+
+    <h3>Book List</h3>
+
+    <ul id="bookList"></ul> -->
+
+
+    <h1>book saleing</h1>
+    <input type="text" id="name" placeholder="enter book name">
+    <input type="text" id="autor" placeholder="enter autor name">
+    <input type="text" id="price" placeholder="enter book price">
+    <button onclick="addDetails()">Add Details</button>
+    <h2>Book list</h2>
+    <ul id="bookList"></ul>
+
+    <script>
+
+
+        let books =[];
+        function addDetails(){
+            let book = document.getElementById("name").value;
+            let autor = document.getElementById("autor").value;
+            let price = document.getElementById("price").value;
+
+            if(book===""||autor==="",price===""){
+                alert("please enter all details")
+            }else{
+                let book = {
+                    name:name,
+                    autor:autor,
+                    price:price,
+                    status:"Available"
+                };
+                books.push(book)
+                showBooks();
+                document.getElementById("name").value="";
+                document.getElementById("autor").value="";
+                document.getElementById("price").value="";
+
+            }
+        } 
+
+
+        function  showBooks(){
+            document.getElementById("bookList").innerHTML="";
+            books.map(function(book,index){
+                let li =`
+                <li>
+                    book:${book.name} |
+                    autor:${book.autor} |
+                    Category: ${book.category} |
+                    Status: ${book.status}
+                
+                <button onclick="deleteBook(${index})">delete</button>;
+                <button onclick="editBook(${index})">edit</button>;
+                <button onclick="issueBook(${index})">issue</button>;
+                <button onclick="retrunBook(${index})">return</button>;
+                </li>
+                `;
+
+                document.getElementById("bookList").innerHTML+=li;
+            });
+
+        }
+
+
+        function deleteBook(index){
+            books.splice(index,1)
+            showBooks()
+        }
+
+    
+        function editBook(index){
+            document.getElementById("name").value=books[index].name;
+            document.getElementById("autor").value=books[index].autor;
+            document.getElementById("price").value=books[index].price;
+            books.splice(index,1);
+            showBooks();
+
+        }
+
+        
+        function issueBook(index) {
+            if (books[index].status === "Available") {
+                books[index].status = "Issued";
+                showBooks();
+            }
+            else {
+                alert("Book is already issued");
+            }
+        }
+
+        // Return Book
+        function returnBook(index) {
+            books[index].status = "Available";
+            showBooks();
+        }
+
+    </script>
