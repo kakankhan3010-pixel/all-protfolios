@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+</head>
+<body>
+
+    <h2>Student Management System</h2>
+
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="text" id="class" placeholder="Class">
+    <input type="number" id="marks" placeholder="Obtained Marks">
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <h3>Student List</h3>
+
+    <ul id="studentList"></ul>
+
+    <script>
+
+        // Get Students from Local Storage
+        let students = JSON.parse(localStorage.getItem("students")) || [];
+
+        // Calculate Grade
+        function calculateGrade(marks) {
+
+            if (marks >= 80) {
+                return "A+";
+            }
+            else if (marks >= 70) {
+                return "A";
+            }
+            else if (marks >= 60) {
+                return "B";
+            }
+            else if (marks >= 50) {
+                return "C";
+            }
+            else if (marks >= 40) {
+                return "D";
+            }
+            else {
+                return "Fail";
+            }
+        }
+
+        // Save Students in Local Storage
+        function saveStudents() {
+            localStorage.setItem("students", JSON.stringify(students));
+        }
+
+        // Add Student
+        function addStudent() {
+
+            let name = document.getElementById("name").value;
+            let studentClass = document.getElementById("class").value;
+            let marks = document.getElementById("marks").value;
+
+            if (name === "" || studentClass === "" || marks === "") {
+                alert("Please enter all details");
+            }
+            else if (marks < 0 || marks > 100) {
+                alert("Marks must be between 0 and 100");
+            }
+            else {
+
+                let student = {
+                    name: name,
+                    class: studentClass,
+                    marks: marks,
+                    grade: calculateGrade(marks)
+                };
+
+                students.push(student);
+
+                saveStudents();
+                showStudents();
+
+                document.getElementById("name").value = "";
+                document.getElementById("class").value = "";
+                document.getElementById("marks").value = "";
+            }
+        }
+
+        // Show Students
+        function showStudents() {
+
+            document.getElementById("studentList").innerHTML = "";
+
+            students.map(function(student, index) {
+
+                let li = `
+                    <li>
+                        Name: ${student.name} |
+                        Class: ${student.class} |
+                        Marks: ${student.marks} |
+                        Grade: ${calculateGrade(student.marks)}
+
+                        <button onclick="editStudent(${index})">Edit</button>
+
+                        <button onclick="deleteStudent(${index})">Delete</button>
+                    </li>
+                `;
+
+                document.getElementById("studentList").innerHTML += li;
+
+            });
+        }
+
+        // Delete Student
+        function deleteStudent(index) {
+            students.splice(index, 1);
+            saveStudents();
+            showStudents();
+        }
+
+        // Edit Student
+        function editStudent(index) {
+            document.getElementById("name").value = students[index].name;
+            document.getElementById("class").value = students[index].class;
+            document.getElementById("marks").value = students[index].marks;
+            students.splice(index, 1);
+            saveStudents();
+            showStudents();
+        }
+
+        // Display Saved Students on Page Load
+        showStudents();
+
+    </script>
+
+</body>
+</html>
