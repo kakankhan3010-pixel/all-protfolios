@@ -1,24 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>MyStore - Home</title>
+    <link rel="stylesheet" href="style (1).css">
 </head>
+
 <body>
-    <h1>student details</h1>
 
-    <input type="text" id="name" placeholder="student name">
-    <input type="text" id="class" placeholder="student class">
-    <input type="text" id="marks" placeholder="student name">
+    <!-- Navbar -->
+    <header>
+        <nav>
+            <h2>MyStore</h2>
+            <ul>
+                <li> <a href="index.html">Home</a> </li>
+                <li> <a href="shop.html">Shop</a> </li>
+                <li> <a href="cart.html">🛒 Cart (<span id="cartCount">0</span>)</a> </li>
+            </ul>
+        </nav>
+    </header>
 
-    <button onclick="addStudent()">add students</button>
+    <!-- Home Banner -->
+    <div class="banner">
+        <h1>Welcome to MyStore</h1>
+        <p>Find the best products at affordable prices.</p>
+        <a href="shop.html" class="btn">Shop Now</a>
+    </div>
 
-    <ul id="studentList"></ul>
+    <div class="container">
+        <h2>Our Products</h2>
+        <div id="productList" class="products">
+            <h2></h2>
 
+        </div>
+    </div>
 
-
-    <script src="main.js"></script>
+    <script src="app.js"></script>
 
 </body>
+
 </html>
