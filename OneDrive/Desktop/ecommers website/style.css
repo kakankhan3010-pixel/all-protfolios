@@ -1,0 +1,93 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+section .navigation{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+section .navigation .nav_part ul{
+ display: flex;
+ gap: 38px;
+ list-style-type: none;
+}
+
+section .navigation .nav_part ul li a{
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.logo{
+    text-align: center;
+}
+
+section .navigation .nav_links ul{
+ display: flex;
+ gap: 38px;
+ list-style-type: none;
+}
+
+section .navigation .nav_links ul li a{
+    text-decoration: none;
+    color: black;
+    font-weight: 900;
+    font-size: 16px;
+}
+
+section .nav_list ul{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    list-style-type: none;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    background-color: rgb(245, 241, 241);
+}
+
+section .nav_list ul li a{
+    text-decoration: none;
+    color: black;
+}
+
+
+/* hero section */
+.section_hero{
+    background-image:url(image/Section\ 01.png);
+    background-position: center center;
+    background-size: cover;
+    background-attachment: scroll;
+    background-repeat: no-repeat;
+}
+
+.section_hero .hero{
+    padding-left: 100px;
+    padding-top: 230px;
+    padding-bottom: 230px;
+    
+}
+
+.section_hero .hero h1{
+    font-size: 60px;
+    color: white;
+}
+
+.section_hero .hero p{
+    font-size: 20px;
+    color: rgb(241, 240, 240);
+    font-weight: 200;
+    margin-top: 20px;
+}
+
+.section_hero .hero .btn{
+    padding: 11px 40px;
+    margin-top: 20px;
+}
+
+
